@@ -192,7 +192,7 @@ function Skills() {
 }
 
 // ===== PROJECT CARD =====
-function ProjectCard({ icon, title, tagline, description, techHighlights, techStack, glowColor, featured }) {
+function ProjectCard({ icon, title, tagline, description, techHighlights, techStack, glowColor, featured, githubUrl }) {
   return (
     <article className={`project-card glass-card ${featured ? 'featured' : 'small'}`}>
       <div className={`project-glow ${glowColor}`}></div>
@@ -201,7 +201,7 @@ function ProjectCard({ icon, title, tagline, description, techHighlights, techSt
           <div className="project-header">
             <div className="project-icon">{icon}</div>
             <div className="project-links">
-              <a href="#" className="project-link" title="View Code">
+              <a href={githubUrl || '#'} className="project-link" title="View Code" target="_blank" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                 </svg>
@@ -246,6 +246,23 @@ function ProjectCard({ icon, title, tagline, description, techHighlights, techSt
 // ===== PROJECTS SECTION =====
 function Projects() {
   const projects = [
+    {
+      icon: '🛡️',
+      title: 'turboSH',
+      tagline: 'AI-Powered Middleware Security Layer',
+      description: 'An intelligent middleware layer that sits between clients and backend servers, automatically scheduling requests, caching responses, logging traffic, and detecting anomalies using machine learning — all on commodity hardware with no GPU required.',
+      techHighlights: [
+        'ML-based anomaly detection using Isolation Forest, One‑Class SVM & LOF',
+        'Intelligent request scheduling and rate-limiting to prevent overload',
+        'Automated threat mitigation pipeline (block, throttle, or allow)',
+        'ONNX model inference for real-time traffic classification',
+        'Docker-ready plug-and-play deployment for any existing API'
+      ],
+      techStack: ['Go', 'Python', 'Scikit-learn', 'ONNX', 'Docker'],
+      glowColor: 'green',
+      featured: true,
+      githubUrl: 'https://github.com/Keshav76315/turboSH'
+    },
     {
       icon: '👩‍💻',
       title: 'CodeChicks',
